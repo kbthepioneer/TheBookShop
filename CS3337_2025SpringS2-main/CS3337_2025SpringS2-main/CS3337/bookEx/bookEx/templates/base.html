@@ -1,0 +1,86 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookShop</title>
+    <link rel="stylesheet" href="{% static 'test.css' %}" type="text/css">
+</head>
+
+<body>
+
+    <header class="banner">
+        <div class="top-right-links">
+    {% if user.is_authenticated %}
+        <span>{{ user.username }}</span>
+        <form action="{% url 'logout' %}?next=/" method="post" class="logout-form">
+            {% csrf_token %}
+            <button type="submit" class="login-form">logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}?next=/" class="login-button">Login</a>
+    {% endif %}
+
+    <div class="cart-wrapper">
+    <a href="{% url 'view_cart' %}" class="cart-link">
+        <span class="cart-emoji">🛒</span>
+        <span class="cart-count">{{ cart_count }}</span>
+    </a>
+    </div>
+        </div>
+
+        <h1 class="main-title">Book Shop</h1>
+    </header>
+
+    <nav class="nav-bar">
+       <div class="search-bar">
+    <form method="get" action="{% url 'search_books' %}">
+    <input
+        type="text"
+        name="q"
+        placeholder="Search Book"
+        value="{{ request.GET.q }}"
+        autocomplete="off"
+    >
+</form>
+    </div>
+        <ul>
+            {% block sidenav %}
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Contact</a></li>
+            {% endblock sidenav %}
+        </ul>
+    </nav>
+    
+
+
+<div class="page-wrapper"> 
+
+    <main class="main-content">
+        {% block content %}
+            <h2>Main Content Area</h2>
+            <p>This is where the main content will be displayed.</p>
+        {% endblock content %}
+
+        {% block review %}
+        {% endblock review %}
+    </main>
+
+    <footer class="footer">
+        <ul class="footer-links">
+            {% block footer %}
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Contact Us</a></li>
+            {% endblock footer %}
+        </ul>
+    </footer>
+
+</div>
+
+
+</body>
+</html>

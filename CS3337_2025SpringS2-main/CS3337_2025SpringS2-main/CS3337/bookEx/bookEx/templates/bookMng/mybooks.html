@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}"> {{ item.item }} </a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+<div class="mybooks-container">
+
+{% if not is_logged_in %}
+    <p class="login-message">Please log in to view your posted books.</p>
+{% else %}
+    {% if books %}
+        <table class="mybooks-table">
+            <tr>
+                <th>Book Name</th>
+                <th>Book Price</th>
+                <th>Book Picture</th>
+                <th>Delete</th>
+            </tr>
+            {% for book in books %}
+            <tr>
+                <td><a href="{% url 'book_detail' book.id %}">{{ book.name }}</a></td>
+                <td>${{ book.price }}</td>
+                <td>
+                    {% if book.pic_path %}
+                        {% if book.pic_path|slice:":4" == "http" %}
+                            <img src="{{ book.pic_path }}" width="100">
+                        {% else %}
+                            <img src="{% static book.pic_path %}" width="100">
+                        {% endif %}
+                    {% endif %}
+                </td>
+                <td><a href="{% url 'book_delete' book.id %}" class="delete-link">Delete</a></td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% else %}
+        <p class="no-books-msg">You haven't posted any books yet.</p>
+    {% endif %}
+{% endif %}
+</div>
+{% endblock content %}

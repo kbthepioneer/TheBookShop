@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}"> {{ item.item }} </a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+    <h1>Book Detail</h1>
+<div class="book-detail-container">
+    <div class="book-info">
+        <div class="book-image">
+            {% if book.pic_path %}
+                {% if book.pic_path|slice:":4" == "http" %}
+                    <img src="{{ book.pic_path }}" width="100">
+                {% else %}
+                    <img src="{% static book.pic_path %}" width="100">
+                {% endif %}
+            {% endif %}
+        </div>
+        <h1 class="book-title">{{ book.name }}</h1>
+        <p class="book-price">$ {{ book.price }}</p>
+        <p class="book-publish-date">Added on: {{ book.publishdate }}</p>
+        <p class="book-description">Web details:
+            <a href="{{ book.web }}">{{ book.web }}</a>
+            <p>Genre: {{ book.genre }}</p>
+            <p>ISBN: {{ book.isbn }}</p>
+        </p>
+        <p class="book-description-text">{{ book.description }}</p>
+        <p class="book-username">Posted by: {{ book.username }}</p>
+
+        <form method="post" action="{% url 'book_detail_add_to_cart' book.id %}">
+            {% csrf_token %}
+            {% if book.id in cart_book_ids %}
+                <button type="submit" class="added-button">✔ Added to Cart</button>
+            {% else %}
+                <button type="submit" class="add-button">Add to Cart</button>
+            {% endif %}
+        </form>
+    </div>
+</div>
+
+{% endblock content %}
+
+{% block review %}
+ <h2 class="review-title">Top Reviews</h2>
+
+{% for review in reviews %}
+        <div class="review-card">
+        <div class="review-author">{{ review.author }}</div>
+        <div class="review-date"> Reviewed on {{ review.created_at|date:"F j, Y" }} </div>
+        <div class="review-content">
+            {{ review.content }}
+
+            {% if request.user.is_authenticated %}
+                {% if review.author == request.user.username %}
+                    <form method="POST" action="{% url 'delete_review' review.review_id book.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Delete Review</button>
+                {%  endif %}
+            {%  endif %}
+                    </form>
+        </div>
+        
+    </div>
+{% empty %}
+    <p>No reviews yet.</p>
+{% endfor %}
+
+<h3 class="review-form-title">Leave a Review</h3>
+
+<form method="post" class="review-form">
+    {% csrf_token %}
+    <div class="review-form-field">
+        {{ form.content.label_tag }}<br>
+        {{ form.content }}
+    </div>
+    <button type="submit" class="review-submit-button">Submit Review</button>
+</form>
+
+{% endblock review %}
+
+{% block footer %}
+    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+    <li><a href="{% url 'contactus' %}">Contact Us</a></li>
+{% endblock footer %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}"> {{ item.item }} </a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+    <h2>Search results for "{{ query }}"</h2>
+
+    {% if books %}
+        <div class="displaybooks-container">
+<table>
+    <tr>
+        <th>Book Name</th>
+        <th>Book Price</th>
+        <th>Book Picture</th>
+    </tr>
+{% for book in books %}
+    <tr>
+        <td>
+            <a href="{% url 'book_detail' book.id %}">{{ book.name }}</a>
+        </td>
+        <td>{{ book.price }}</td>
+        <td>
+            <img src="{% static book.pic_path %}" width="100" />
+        </td>
+    </tr>
+{% endfor %}
+</table>
+    {% else %}
+        <p>No books found.</p>
+    {% endif %}
+</div>
+{% endblock content %}
+
+{% block footer %}
+    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+    <li><a href="#">Contact Us</a></li>
+{% endblock footer %}

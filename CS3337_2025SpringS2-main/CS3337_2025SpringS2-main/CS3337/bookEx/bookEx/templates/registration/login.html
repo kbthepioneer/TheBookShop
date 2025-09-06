@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block sidenav %}
+        <li>
+            <a href="/"> Home </a>
+        </li>
+{% endblock sidenav %}
+
+{% block content %}
+<div class="login-container">
+    <h1 class="login-title">User Login</h1>
+
+    <form action="{% url 'login' %}" method="post" class="login-form">
+        <table class="login-table">
+            {{ form.as_table }}
+            <tr>
+                <td>
+                    <input type="submit" value="Login" class="login-button">
+                </td>
+            </tr>
+        </table>
+        <input type="hidden" name="next" value="{{ next }}">
+        {% csrf_token %}
+        <div class="register-redirect">
+             <a href="{% url 'register' %}" class="register-button">Create Account</a>
+        </div>
+    </form>
+</div>
+{% endblock content %}

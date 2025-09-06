@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}"> {{ item.item }} </a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+
+
+    {% if books %}
+    <div class="carousel-container">
+    <div class="carousel-track">
+        {% for book in books %}
+        <div class="book-card">
+            {% if book.pic_path %}
+                {% if book.pic_path|slice:":4" == "http" %}
+                    <img src="{{ book.pic_path }}" >
+                {% else %}
+                    <img src="{% static book.pic_path %}">
+                {% endif %}
+            {% endif %}
+            <h3>{{ book.name }}</h3>
+        </div>
+        {% endfor %}
+    </div>
+    </div>
+    {% else %}
+        <p>books available</p>
+    {% endif %}
+{% endblock content %}
+
+
+{% block footer %}
+    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+    <li><a href="{% url 'contactus' %}">Contact Us</a></li>
+{% endblock footer %}

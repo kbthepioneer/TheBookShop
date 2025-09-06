@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}"> {{ item.item }} </a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+    <h2 class="cart-book-list">Your Cart</h2>
+    <div class="cart-container">
+    {% if cart_items %}
+        <table>
+            <tr>
+                <th>Book</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Image</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+            {% for item in cart_items %}
+            <tr>
+                <td>{{ item.book.name }}</td>
+                <td>${{ item.book.price }}</td>
+                <td>
+                    <form method="post" action="{% url 'update_cart_item' item.id %}" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="decrease">
+                    <button type="submit" style="padding: 2px 6px;"><</button>
+                    </form>
+
+                    <span style="margin: 0 10px;">{{ item.quantity }}</span>
+
+                    <form method="post" action="{% url 'update_cart_item' item.id %}" style="display: inline;">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="increase">
+                    <button type="submit" style="padding: 2px 6px;">></button>
+                    </form>
+                </td>
+                <td>
+                    <div class="book-image">
+                        {% if item.book.pic_path %}
+                            {% if item.book.pic_path|slice:":4" == "http" %}
+                                <img src="{{ item.book.pic_path }}" style="width:75px;height:75px;">
+                            {% else %}
+                                <img src="{% static item.book.pic_path %}" style="width:75px;height:75px;">
+                            {% endif %}
+                        {% endif %}
+                    </div>
+
+                </td>
+                <td>${{ item.book.price }}</td>
+                <td>
+                    <form method="post" action="{% url 'purchase' item.book.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Purchase</button>
+                    </form>
+                    <form method="post" action="{% url 'remove_from_cart' item.id %}">
+                        {% csrf_token %}
+                        <button type="submit">Remove</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+        </div>
+        <p><strong>Total:</strong> ${{ total_cost }}</p>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+{% endblock content %}
+
+
+
+{% block footer %}
+    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+    <li><a href="#">Contact Us</a></li>
+{% endblock footer %}

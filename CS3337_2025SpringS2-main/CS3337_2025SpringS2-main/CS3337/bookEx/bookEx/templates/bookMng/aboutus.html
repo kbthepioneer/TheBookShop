@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}"> {{ item.item }} </a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+<div class="about-container">
+    <h1 class="about-title">About Us</h1>
+    <p class="about-description">
+        Welcome to CS3337 Book Shop Website where you can post books, favorite books, add to shopping cart, rate books and more!
+    </p>
+
+    <h2 class="team-heading">Group Members</h2>
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-info">
+                <h3>Jose Holguin</h3>
+                <p>Email: jholgu21@calstatela.edu</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-info">
+                <h3>Brian Gonzalez</h3>
+                <p>Email: bgonza205@calstatela.edu</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-info">
+                <h3>Kevin Bayona-Galindo</h3>
+                <p>Email: kbayona@calstatela.edu</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-info">
+                <h3>Andrew Wun</h3>
+                <p>Email: placeholder</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-info">
+                <h3>Derek Shin</h3>
+                <p>Email: dshin19@calstatela.edu</p>
+            </div>
+        </div>
+        <div class="team-card">
+            <div class="team-info">
+                <h3>Robby Sandoval Ruezga</h3>
+                <p>Email: robbysandoval@gmail.com</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block footer %}
+    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+    <li><a href="{% url 'contactus' %}">Contact Us</a></li>
+{% endblock footer %}

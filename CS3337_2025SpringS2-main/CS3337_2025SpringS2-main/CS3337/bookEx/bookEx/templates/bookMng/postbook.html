@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}"> {{ item.item }} </a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+    <div class="postbook-container">
+    <h1 class="postbook-title">Post Book</h1>
+    {% if message %}
+        <p style="color: red;">{{ message }}</p>
+    {% else%}
+    {% if submitted %}
+        <h2 class="postbook-success">Book posted successfully!</h2>
+    {% else %}
+        <form action="" enctype="multipart/form-data" method="post" class="postbook-form" novalidate>
+            <table class="postbook-table">
+                {{ form.as_table }}
+                <tr>
+                    <td colspan="2" class="postbook-submit-cell">
+                        <input type="submit" value="Submit" class="postbook-button">
+                    </td>
+                </tr>
+            </table>
+            {% csrf_token %}
+        </form>
+    {% endif %}
+</div>
+    {% endif %}
+{% endblock content %}
+
+{% block footer %}
+    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+    <li><a href="#">Contact Us</a></li>
+{% endblock footer %}

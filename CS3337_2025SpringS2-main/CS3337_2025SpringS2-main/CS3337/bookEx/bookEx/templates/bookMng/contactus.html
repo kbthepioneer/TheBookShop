@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}"> {{ item.item }} </a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+<div class="about-container">
+    <h1 class="about-title">Contact Us</h1>
+    <p class="about-description">
+        Contact Information Page
+    </p>
+    
+    <div class="team-grid">
+        <div class="team-card">
+            <div class="team-info">
+                <h3>Email: <p>someone@calstatela.edu</p></h3>
+                <h3>Phone Number: <p>888-888-8888</p></h3>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}
+
+{% block footer %}
+    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+    <li><a href="{% url 'contactus' %}">Contact Us</a></li>
+{% endblock footer %}

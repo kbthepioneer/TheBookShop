@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block sidenav %}
+    {% for item in item_list %}
+        <li>
+            <a href="{{ item.link }}"> {{ item.item }} </a>
+        </li>
+    {% endfor %}
+{% endblock sidenav %}
+
+{% block content %}
+
+<div class="favoritebooks-container">
+<h1>Favorite Books</h1>
+{% if message %}
+    <p style="color: red;">{{ message }}</p>
+{% else%}
+{% if favorites %}
+<table>
+    <tr>
+        <th>Book Name</th>
+        <th>Book Price</th>
+        <th>Book Picture</th>
+        <th>Action</th>
+    </tr>
+    {% for fav in favorites %}
+    <tr>
+        <td>
+            <a href="{% url 'book_detail' fav.book.id %}">{{ fav.book.name }}</a>
+        </td>
+        <td>{{ fav.book.price }}</td>
+        <td>
+            {% if fav.book.pic_path %}
+                {% if fav.book.pic_path|slice:":4" == "http" %}
+                    <img src="{{ fav.book.pic_path }}" width="100">
+                {% else %}
+                    <img src="{% static fav.book.pic_path %}" width="100">
+                {% endif %}
+            {% endif %}
+        </td>
+        <td>
+            <form method="post" action="{% url 'add_to_cart' fav.book.id %}">
+                {% csrf_token %}
+                {% if fav.book.id in cart_book_ids %}
+                 <button type="submit" class="added-button">✔ Added to Cart</button>
+                {% else %}
+                <button type="submit" class="add-button">Add to Cart</button>
+                {% endif %}
+            </form>
+            <form method="post" action="{% url 'remove_favorite' fav.book.id %}" style="display:inline;">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{% url 'favorite_list' %}">
+                <button class="unfav-button" type="submit">Unfavorite</button>
+            </form>
+        </td>
+    </tr>
+{% endfor %}
+</table>
+</div>
+{% else %}
+    <p>You have no favorite books to display. Try adding some!</p>
+    {% endif %}
+    {% endif %}
+{% endblock content %}
+
+{% block footer %}
+    <li><a href="{% url 'aboutus' %}">About Us</a></li>
+    <li><a href="{% url 'contactus' %}">Contact Us</a></li>
+{% endblock footer %}

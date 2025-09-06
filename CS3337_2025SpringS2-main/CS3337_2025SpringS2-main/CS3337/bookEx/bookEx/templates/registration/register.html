@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% load static %}
+
+{% block sidenav %}
+        <li>
+            <a href="/"> Home </a>
+        </li>
+{% endblock sidenav %}
+
+{% block content %}
+<div class="register-container">
+    <h1 class="register-title">User Registration</h1>
+
+    <form action="" method="post" class="register-form">
+        <table class="register-table">
+            {{ form.as_table }}
+            <tr>
+                <td colspan="2" class="register-submit-cell">
+                    <input type="submit" value="Submit" class="register-submit-button">
+                </td>
+            </tr>
+        </table>
+        <input type="hidden" name="next" value="{{ next }}"/>
+        {% csrf_token %}
+    </form>
+</div>
+{% endblock content %}
